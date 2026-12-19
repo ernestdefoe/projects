@@ -28,13 +28,13 @@
     flex: 1 1 220px;
 
     .FormControl {
-      padding-left: 34px;
+      padding-inline-start: 34px;
     }
   }
 
   &-searchIcon {
     position: absolute;
-    left: 12px;
+    inset-inline-start: 12px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--muted-color);
@@ -60,7 +60,7 @@
     font-family: inherit;
     color: var(--text-color);
 
-    i { color: var(--project-accent); margin-right: 4px; }
+    i { color: var(--project-accent); margin-inline-end: 4px; }
 
     &:hover { border-color: var(--project-accent); }
 
@@ -251,9 +251,9 @@
   }
 
   &-field { display: inline-flex; align-items: baseline; }
-  &-field i { margin-right: 4px; }
+  &-field i { margin-inline-end: 4px; }
   // Small breathing gap between a parameter name and its value.
-  &-fieldName { color: var(--muted-color); margin-right: 5px; }
+  &-fieldName { color: var(--muted-color); margin-inline-end: 5px; }
   &-fieldVal { color: var(--text-color); font-weight: 600; }
 
   // Typography only — the 3-line clamp lives on `.is-clamped` (toggled by
@@ -286,7 +286,7 @@
 
   // Keep the like control pinned to the right even when the link buttons wrap
   // onto a second line, so nothing gets clipped.
-  &-like { margin-left: auto; }
+  &-like { margin-inline-start: auto; }
 
   &-linkBtn {
     font-size: 12px;
@@ -553,11 +553,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      text-align: left;
+      text-align: start;
       font-weight: normal;
 
       .Button-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .Button-caret { margin-left: auto; opacity: 0.7; }
+      .Button-caret { margin-inline-start: auto; opacity: 0.7; }
     }
 
     .ProjectSelect-menu {
@@ -566,7 +566,7 @@
       overflow-y: auto;
     }
 
-    .ProjectSelect-option { text-align: left; }
+    .ProjectSelect-option { text-align: start; }
   }
   // Parameter description sits between the label and its input.
   .ProjectForm-fieldHelp { margin: -2px 0 5px; font-size: 12px; color: var(--muted-color); }
@@ -626,7 +626,8 @@ body:has(.ProjectFormModal) .Scribe-slashMenu {
   gap: 6px;
   background: var(--control-bg);
   border-radius: 14px;
-  padding: 3px 6px 3px 12px;
+  padding-block: 3px;
+  padding-inline: 12px 6px;
   font-size: 13px;
 }
 .ProjectForm-coAuthorRemove {
@@ -647,7 +648,7 @@ body:has(.ProjectFormModal) .Scribe-slashMenu {
 .ProjectForm-coAuthorResults {
   position: absolute;
   z-index: 5;
-  top: 100%; left: 0; right: 0;
+  top: 100%; inset-inline-start: 0; inset-inline-end: 0;
   margin-top: 4px;
   background: var(--body-bg, #fff);
   border: 1px solid var(--control-bg);
@@ -664,7 +665,7 @@ body:has(.ProjectFormModal) .Scribe-slashMenu {
   background: none;
   padding: 7px 10px;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   font-size: 13px;
   &:hover { background: var(--control-bg); }
 }
@@ -763,7 +764,7 @@ body:has(.ProjectFormModal) .Scribe-slashMenu {
   align-items: center;
   vertical-align: middle;
   gap: 5px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 1px 8px;
   border: 0;
   border-radius: 10px;
@@ -882,4 +883,9 @@ body:has(.ProjectFormModal) .Scribe-slashMenu {
 @media (prefers-reduced-motion: reduce) {
   .ProjectsSkeleton-bar,
   .ProjectsSkeleton-media { animation: none; }
+}
+
+// Back and next arrows follow the reading direction on right-to-left forums.
+:dir(rtl) .ProjectPage-back .fa-arrow-left {
+  transform: scaleX(-1);
 }
